@@ -4,6 +4,10 @@ All notable changes to `atendwa/filament-theme-abacus` are documented here, in t
 
 ## [Unreleased]
 
+### Changed
+
+- A heading and its description have a little more room between them.
+
 ### Added
 
 - The Abacus theme for Filament 5, in light and dark mode, with its login page, charts and optional error pages.
