@@ -54,6 +54,8 @@
     --sk-line-strong: oklch(0.63 0.03 var(--h-gray));
     --sk-card: 0 0 0 1px var(--sk-line), 0 1px 3px oklch(0.25 0.04 var(--h-gray) / 0.07);
     --sk-head: transparent;
+    --sk-head-rule: 2px solid var(--sk-line);
+    --sk-head-weight: 500;
     --sk-stripe: transparent;
     --sk-row-line: oklch(0.945 0.009 var(--h-gray));
     --sk-row-hover: oklch(0.985 0.004 var(--h-gray));
@@ -96,14 +98,14 @@
 /* One strong line under the names of the columns, faint ones between the rows, and a tint for what adds them up. */
 .fi-ta-table > thead > tr > * {
     font-size: 0.9375rem;
-    font-weight: 500;
+    font-weight: var(--sk-head-weight);
 }
 .fi-ta-table > thead .fi-ta-header-cell-sort-btn {
     font-size: 0.9375rem;
     font-weight: 500;
 }
 .fi-ta-table > thead {
-    border-bottom: 2px solid var(--sk-line);
+    border-bottom: var(--sk-head-rule);
 }
 .fi-ta-table > tbody > .fi-ta-row:not(:first-child) > * {
     border-color: var(--sk-row-line);
