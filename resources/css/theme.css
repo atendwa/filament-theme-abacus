@@ -131,6 +131,14 @@
     }
 }
 
+/* The fields of a record stand on a card of their own, also where the page gives them none. */
+.fi-page-content .fi-sc:has(> .fi-grid-col > .fi-sc-component > .fi-in-entry):not(.fi-section *, .fi-modal *) {
+    padding: 1.5rem;
+    border-radius: var(--sk-radius-card);
+    background-color: var(--sk-surface);
+    box-shadow: var(--sk-card);
+}
+
 .fi-wi-stats-overview-stat {
     padding: 1rem 1.25rem 1.25rem;
 }
