@@ -1,0 +1,181 @@
+@import './core.css';
+@import './appearance.css';
+
+:root.fi {
+    --h-accent: 261.5;
+    --c-accent: 0.157;
+    --sk-x: 0.46;
+    --sk-font: 'Jost Variable', 'Futura LT', Futura;
+    --sk-heading: 'Jost Variable', 'Futura LT', Futura;
+    --sk-heading-spacing: -0.015em;
+
+    --sk-chart-1: oklch(0.4 max(var(--c-accent), 0.09) var(--h-accent));
+    --sk-chart-area: none;
+    --sk-chart-curve: straight;
+    --sk-chart-points: 3;
+    --sk-chart-width: 2.5;
+    --sk-chart-radius: 3;
+    --sk-chart-bar-width: 18;
+    --sk-chart-cutout: 68%;
+
+    --h-gray: var(--h-accent);
+    --c-gray: 0.03;
+    --h-danger: 25;
+    --c-danger: 0.17;
+    --h-warning: 70;
+    --c-warning: 0.13;
+    --h-success: 152;
+    --c-success: 0.12;
+    --h-info: 245;
+    --c-info: 0.13;
+
+    --text-xs: 0.875rem;
+    --text-sm: 1rem;
+    --text-base: 1.125rem;
+
+    --sk-accent: oklch(0.36 var(--c-accent) var(--h-accent));
+    --sk-accent-hover: oklch(0.3 calc(var(--c-accent) * 0.85) var(--h-accent));
+    --sk-link: oklch(0.4 var(--c-accent) var(--h-accent));
+    --sk-active-ink: oklch(0.36 var(--c-accent) var(--h-accent));
+
+    --sk-nav-gap: 4px;
+    --sk-heading-weight: 500;
+    --sk-nav-active: 500;
+    --sk-button-weight: 400;
+    --sk-radius-card: 8px;
+    --sk-radius-control: 6px;
+    --sk-radius-item: 5px;
+    --sk-radius-badge: 4px;
+    --sk-page: oklch(0.972 0.006 var(--h-gray));
+    --sk-tint: oklch(0.972 0.006 var(--h-gray));
+    --sk-hover: oklch(0.965 0.009 var(--h-gray));
+    --sk-active: oklch(0.935 0.03 var(--h-gray));
+    --sk-line: oklch(0.9 0.014 var(--h-gray));
+    --sk-line-strong: oklch(0.63 0.03 var(--h-gray));
+    --sk-card: 0 0 0 1px var(--sk-line), 0 1px 3px oklch(0.25 0.04 var(--h-gray) / 0.07);
+    --sk-head: transparent;
+    --sk-stripe: transparent;
+    --sk-row-line: oklch(0.945 0.009 var(--h-gray));
+    --sk-row-hover: oklch(0.985 0.004 var(--h-gray));
+    --sk-side: var(--sk-surface);
+}
+:root.fi.dark {
+    --sk-chart-1: oklch(0.72 max(calc(var(--c-accent) * 0.8), 0.09) var(--h-accent));
+    --sk-accent: var(--primary-400);
+    --sk-accent-hover: var(--primary-300);
+    --sk-link: var(--primary-300);
+    --sk-active-ink: var(--primary-200);
+    --sk-page: oklch(0.18 0.022 var(--h-gray));
+    --sk-surface: oklch(0.225 0.028 var(--h-gray));
+    --sk-raised: oklch(0.262 0.032 var(--h-gray));
+    --sk-tint: oklch(0.262 0.03 var(--h-gray));
+    --sk-hover: oklch(0.285 0.033 var(--h-gray));
+    --sk-active: oklch(0.33 0.065 var(--h-gray));
+    --sk-line: oklch(0.32 0.032 var(--h-gray));
+    --sk-line-strong: oklch(0.55 0.035 var(--h-gray));
+    --sk-button: oklch(0.265 0.03 var(--h-gray));
+    --sk-card: 0 0 0 1px var(--sk-line);
+    --sk-row-line: oklch(0.285 0.028 var(--h-gray));
+    --sk-row-hover: oklch(0.242 0.029 var(--h-gray));
+    --sk-side: oklch(0.205 0.025 var(--h-gray));
+}
+
+.fi-body {
+    --topbar-height: 4rem;
+}
+.fi-topbar {
+    min-height: 4rem;
+}
+.fi-header-heading {
+    font-size: 2rem;
+}
+.fi-section > .fi-section-header {
+    padding: 1rem 1.5rem;
+}
+
+/* One strong line under the names of the columns, faint ones between the rows, and a tint for what adds them up. */
+.fi-ta-table > thead > tr > * {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+.fi-ta-table > thead .fi-ta-header-cell-sort-btn {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+.fi-ta-table > thead {
+    border-bottom: 2px solid var(--sk-line);
+}
+.fi-ta-table > tbody > .fi-ta-row:not(:first-child) > * {
+    border-color: var(--sk-row-line);
+}
+.fi-ta-table {
+    font-variant-numeric: tabular-nums;
+}
+.fi-ta-table .fi-ta-summary-row:not(.fi-ta-summary-header-row) > * {
+    font-weight: 500;
+    color: var(--sk-ink);
+    background-color: var(--sk-tint);
+}
+
+/* On a phone the first column stays, so that a figure never loses its name. */
+@media (max-width: 47.99rem) {
+    .fi-ta-table:not(.fi-ta-table-stacked-on-mobile)
+        > tbody
+        > .fi-ta-row:not(.fi-selected)
+        > .fi-ta-cell:nth-child(1 of .fi-ta-cell:not(.fi-ta-selection-cell)) {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background-color: var(--sk-surface);
+        box-shadow: 1px 0 0 var(--sk-row-line);
+    }
+}
+
+.fi-wi-stats-overview-stat {
+    padding: 1rem 1.25rem 1.25rem;
+}
+.fi-wi-stats-overview-stat-value {
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+}
+.fi-wi-stats-overview-stat-content {
+    row-gap: 0.25rem;
+}
+
+.fi-tabs:not(.fi-contained) {
+    margin-inline: 0;
+    padding: 4px;
+    width: fit-content;
+}
+
+:root.fi {
+    --board: oklch(0.36 var(--c-accent) var(--h-accent));
+    --board-foot: oklch(0.25 calc(var(--c-accent) * 0.75) var(--h-accent));
+    --rod: oklch(1 0 0 / 0.28);
+    --bead: oklch(0.93 0.025 var(--h-accent));
+    --bead-2: oklch(0.7 calc(var(--c-accent) * 0.7) var(--h-accent));
+    --bead-3: oklch(0.8 0.15 78);
+}
+:root.fi.dark {
+    --board: oklch(0.31 calc(var(--c-accent) * 0.75) var(--h-accent));
+    --board-foot: oklch(0.2 calc(var(--c-accent) * 0.45) var(--h-accent));
+    --bead: oklch(0.86 0.03 var(--h-accent));
+    --bead-2: oklch(0.6 calc(var(--c-accent) * 0.7) var(--h-accent));
+}
+@media (min-width: 64rem) {
+    .fi-simple-layout:has(.sk-panel) .fi-simple-main {
+        box-shadow: none;
+    }
+    .fi-simple-layout:has(.sk-panel)::before {
+        content: '';
+        grid-area: 2 / 1 / 3 / 3;
+        z-index: -1;
+        border-radius: calc(var(--sk-radius-card) + 6px);
+        box-shadow:
+            var(--sk-card),
+            0 32px 60px -40px oklch(0.25 0.08 var(--h-gray) / 0.6);
+    }
+}
