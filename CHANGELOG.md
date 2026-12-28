@@ -6,6 +6,7 @@ All notable changes to `atendwa/filament-theme-abacus` are documented here, in t
 
 ### Changed
 
+- The login page is one card in the middle, without the picture beside it. The error pages keep theirs.
 - A heading and its description have a little more room between them.
 
 ### Added
