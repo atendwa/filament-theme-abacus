@@ -4,6 +4,10 @@ All notable changes to `atendwa/filament-theme-abacus` are documented here, in t
 
 ## [Unreleased]
 
+### Fixed
+
+- Screen readers count the groups of the menu as part of it.
+
 ### Changed
 
 - The login page is one card in the middle, without the picture beside it. The error pages keep theirs.
