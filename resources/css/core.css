@@ -75,7 +75,7 @@
     --info-900: oklch(0.3 calc(var(--c-info) * 0.6) var(--h-info));
     --info-950: oklch(0.22 calc(var(--c-info) * 0.4) var(--h-info));
 
-    --text-xs: 0.8125rem;
+    --text-xs: 0.875rem;
     --text-xs--line-height: 1.45;
     --text-sm: 0.9375rem;
     --text-sm--line-height: 1.5;
@@ -343,6 +343,16 @@
 .fi-empty-state-description {
     text-wrap: balance;
 }
+/* Room between a heading and its description. */
+:is(
+    .fi-header-heading + .fi-header-subheading,
+    .fi-section-header-heading + .fi-section-header-description,
+    .fi-ta-header-heading + .fi-ta-header-description,
+    .fi-modal-heading + .fi-modal-description,
+    .fi-empty-state-heading + .fi-empty-state-description
+) {
+    padding-top: 2px;
+}
 
 :is(
     .fi-breadcrumbs-item-label,
@@ -573,7 +583,7 @@
 }
 @media (max-width: 70rem) {
     .fi-topbar .fi-topbar-item-label {
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         letter-spacing: 0;
     }
 }
@@ -1121,7 +1131,7 @@ input[type='checkbox'].fi-checkbox-input {
     background: var(--sk-accent);
 }
 .fi-body .noUi-value {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--sk-ink-2);
 }
 .fi-body .noUi-horizontal .noUi-handle {
@@ -1792,7 +1802,7 @@ a.fi-wi-stats-overview-stat {
     padding-top: 1.5rem;
 }
 @media (max-width: 40rem) {
-    .fi-simple-layout:has(.sk-backdrop, .sk-figure) .fi-simple-main {
+    .fi-simple-layout:not(:has(.sk-panel)) .fi-simple-main {
         width: calc(100% - 1.5rem);
     }
 }
