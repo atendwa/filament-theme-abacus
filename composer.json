@@ -12,6 +12,10 @@
         "appearance"
     ],
     "homepage": "https://github.com/atendwa/filament-theme-abacus",
+    "support": {
+        "issues": "https://github.com/atendwa/filament-theme-abacus/issues",
+        "source": "https://github.com/atendwa/filament-theme-abacus"
+    },
     "license": "MIT",
     "authors": [
         {

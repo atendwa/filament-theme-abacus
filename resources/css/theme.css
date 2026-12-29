@@ -142,6 +142,8 @@
 }
 
 .fi-wi-stats-overview-stat {
+    --sk-stat-x: 1.25rem;
+    --sk-stat-y: 1.25rem;
     padding: 1rem 1.25rem 1.25rem;
 }
 .fi-wi-stats-overview-stat-value {

@@ -6,6 +6,7 @@ All notable changes to `atendwa/filament-theme-abacus` are documented here, in t
 
 ### Fixed
 
+- The small chart in a card of figures stays inside the card.
 - Screen readers count the groups of the menu as part of it.
 
 ### Changed
