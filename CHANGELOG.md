@@ -4,15 +4,7 @@ All notable changes to `atendwa/filament-theme-abacus` are documented here, in t
 
 ## [Unreleased]
 
-### Fixed
-
-- The small chart in a card of figures stays inside the card.
-- Screen readers count the groups of the menu as part of it.
-
-### Changed
-
-- The login page is one card in the middle, without the picture beside it. The error pages keep theirs.
-- A heading and its description have a little more room between them.
+## [1.0.0] - 2026-12-30
 
 ### Added
 
@@ -22,3 +14,5 @@ All notable changes to `atendwa/filament-theme-abacus` are documented here, in t
 - An Appearance page for the accent colour and the fonts of everyone, whose place and access the panel decides.
 - In local development, a way to switch between installed themes.
 - How the panel works comes with the theme: a menu at the top, full width, filters, forms and records from the side, a View button with an arrow, and "—" in empty cells. `behaviour(false)` leaves it out.
+
+[1.0.0]: https://github.com/atendwa/filament-theme-abacus/releases/tag/v1.0.0
